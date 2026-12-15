@@ -1,4 +1,4 @@
-﻿
+
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -359,6 +359,17 @@ main{
   font-size:15px;
   color:var(--ink);
   overflow-wrap:anywhere;
+}
+
+.post-image{
+  display:block;
+  width:100%;
+  max-height:420px;
+  object-fit:contain;
+  margin:12px 0;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#f8fafc;
 }
 
 .about{
@@ -767,7 +778,7 @@ async function loadPosts() {
 
     const { data, error } = await client
       .from('posts')
-      .select('id,title,category,body,created_at')
+      .select('id,title,category,body,created_at,image_path')
       .eq('published', true)
       .or(`expires_at.is.null,expires_at.gt.${now}`)
       .order('created_at', { ascending: false })
@@ -793,15 +804,45 @@ async function loadPosts() {
       return;
     }
 
-    target.innerHTML = data.map(post => `
-      <article class="post">
-        <h4>${escapeHTML(post.title)}</h4>
-        <div class="meta">
-          ${escapeHTML(post.category)} · ${formatPostDate(post.created_at)}
-        </div>
-        <p>${escapeHTML(post.body)}</p>
-      </article>
-    `).join('');
+    target.innerHTML = data.map(post => {
+      let imageMarkup = '';
+
+      // الصور محفوظة في bucket عام للقراءة فقط، ومسارها يأتي من image_path.
+      // لا ننشئ رابطًا إلا عند وجود مسار صالح يبدأ بمجلد منشورات المدرسة.
+      if (
+        typeof post.image_path === 'string' &&
+        post.image_path.startsWith('posts/') &&
+        !post.image_path.includes('..')
+      ) {
+        const { data: imageData } = client
+          .storage
+          .from('school-post-images')
+          .getPublicUrl(post.image_path);
+
+        if (imageData && imageData.publicUrl) {
+          imageMarkup = `
+            <img
+              class="post-image"
+              src="${escapeHTML(imageData.publicUrl)}"
+              alt="${escapeHTML(post.title)}"
+              loading="lazy"
+              decoding="async"
+            >
+          `;
+        }
+      }
+
+      return `
+        <article class="post">
+          <h4>${escapeHTML(post.title)}</h4>
+          <div class="meta">
+            ${escapeHTML(post.category)} · ${formatPostDate(post.created_at)}
+          </div>
+          ${imageMarkup}
+          <p>${escapeHTML(post.body)}</p>
+        </article>
+      `;
+    }).join('');
 
   } catch (error) {
     console.error('حدث خطأ غير متوقع أثناء تحميل الأخبار:', error);
