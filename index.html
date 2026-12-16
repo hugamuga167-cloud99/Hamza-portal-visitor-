@@ -24,6 +24,63 @@ footer{position:relative;overflow:hidden;margin-top:55px;padding:42px 20px 28px;
 @media(max-width:900px){.hero{grid-template-columns:1fr .8fr}.hero-art{min-height:250px}.content{grid-template-columns:1fr}.feature-grid{grid-template-columns:1fr 1fr}.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){body{font-size:14px}.top{justify-content:center;text-align:center;padding:6px 12px}.brand{padding:14px 13px;gap:11px}.logo{width:52px;height:52px;flex-basis:52px;border-radius:17px 5px 17px 5px}.logo svg{width:31px;height:31px}.brand h1{font-size:20px}.brand p{font-size:9.5px;line-height:1.7}.brand-mark{display:none}.navin a{padding:11px 10px 9px;font-size:11px}.navin{padding:0 9px}main{padding:0 13px;margin-top:16px}.hero{grid-template-columns:1fr;padding:27px 21px;border-radius:7px 24px 7px 24px;gap:7px}.hero h2{font-size:30px;line-height:1.5}.hero p{font-size:12.5px}.hero-art{min-height:205px}.hero-visual{width:min(78%,300px)}.hero-stamp{left:2px;bottom:4px}.hero-caption{right:5px}.trust-strip{grid-template-columns:1fr;margin-top:12px}.trust-item{justify-content:flex-start;padding:10px 15px}.trust-item+.trust-item{border-right:0;border-top:1px solid var(--line)}.section{margin-top:34px}.section-head h2{font-size:20px}.section-head p{font-size:10.5px}.grid,.feature-grid,.news-grid{grid-template-columns:1fr}.tile{min-height:88px}.panel{padding:16px}.post-image{height:205px}.contact-card{padding:17px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+
+/* Arabic typography refinement — mobile and narrow screens */
+@media(max-width:620px){
+  #about .section-head{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:flex-start;
+    gap:5px;
+    margin-bottom:20px;
+  }
+  #about .section-head h2{
+    max-width:100%;
+    font-size:clamp(19px,5.4vw,22px);
+    line-height:1.65;
+    letter-spacing:0;
+    word-spacing:normal;
+    text-align:right;
+    text-wrap:balance;
+  }
+  #about .section-head p{
+    font-size:12px;
+    line-height:1.9;
+    letter-spacing:0;
+    word-spacing:normal;
+    text-align:right;
+  }
+  #about .section-index{
+    display:block;
+    direction:ltr;
+    text-align:left;
+    font-size:10px;
+    letter-spacing:.7px;
+    margin-top:3px;
+  }
+  #about .feature{
+    padding:22px 20px;
+  }
+  #about .feature h3{
+    font-size:19px;
+    line-height:1.7;
+    letter-spacing:0;
+    word-spacing:normal;
+  }
+  #about .feature p{
+    font-size:15px;
+    line-height:2.05;
+    letter-spacing:0;
+    word-spacing:normal;
+    text-align:right;
+    text-justify:auto;
+    overflow-wrap:normal;
+    word-break:normal;
+  }
+}
+
 </style>
 
 
